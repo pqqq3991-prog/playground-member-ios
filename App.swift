@@ -1,4 +1,5 @@
 import SwiftUI
+import Foundation
 
 // MARK: - 数据模型
 
@@ -73,10 +74,10 @@ struct AppData: Codable {
 }
 
 func fmtDate(_ d: Date) -> String {
-    let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; return f.string(from: d)
+    let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"; return f.string(from: d)
 }
 func fmtTime(_ d: Date) -> String {
-    let f = DateFormatter(); f.dateFormat = "MM-dd HH:mm"; return f.string(from: d)
+    let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "MM-dd HH:mm"; return f.string(from: d)
 }
 func money(_ v: Double) -> String { "¥" + String(format: "%.0f", v) }
 

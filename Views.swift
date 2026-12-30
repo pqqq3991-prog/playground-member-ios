@@ -1,4 +1,5 @@
 import SwiftUI
+import Foundation
 
 let payMethods = ["微信", "支付宝", "现金"]
 
@@ -38,7 +39,7 @@ struct FrontDeskView: View {
                                 Text("\(m.parentName) \(m.phone)").font(.caption).foregroundStyle(.secondary)
                                 ForEach(store.cards(of: m)) { c in
                                     Text("\(c.name)：\(c.statusText)").font(.caption)
-                                        .foregroundStyle(c.isValid ? .green : .red)
+                                        .foregroundStyle(c.isValid ? Color.green : Color.red)
                                 }
                             }
                             Spacer()
@@ -59,7 +60,7 @@ struct FrontDeskView: View {
                         Text("元")
                     }
                     Picker("收款方式", selection: $walkinMethod) {
-                        ForEach(payMethods, id: \.self) { Text($0) }
+                        ForEach(payMethods, id: \.self) { Text($0).tag($0) }
                     }
                     Button("散客入场并收款") {
                         let amt = Double(walkinPrice) ?? 0
@@ -71,7 +72,7 @@ struct FrontDeskView: View {
                     Section { Text(message).foregroundStyle(.blue) }
                 }
                 Section("最近记录") {
-                    ForEach(store.data.txns.prefix(10)) { t in
+                    ForEach(Array(store.data.txns.prefix(10))) { t in
                         HStack {
                             VStack(alignment: .leading) {
                                 Text(t.note).font(.subheadline)
@@ -114,7 +115,7 @@ struct MembersView: View {
                             Text("\(m.parentName) \(m.phone)").font(.caption).foregroundStyle(.secondary)
                             ForEach(store.cards(of: m)) { c in
                                 Text("\(c.name)：\(c.statusText)").font(.caption)
-                                    .foregroundStyle(c.isValid ? .green : .red)
+                                    .foregroundStyle(c.isValid ? Color.green : Color.red)
                             }
                         }
                     }
@@ -191,7 +192,7 @@ struct MemberDetailView: View {
                             VStack(alignment: .leading) {
                                 Text(c.name).font(.headline)
                                 Text("\(c.type) · \(c.statusText)").font(.caption)
-                                    .foregroundStyle(c.isValid ? .green : .red)
+                                    .foregroundStyle(c.isValid ? Color.green : Color.red)
                             }
                             Spacer()
                             Button("充值/续卡") { topupCard = c }.buttonStyle(.bordered)
@@ -227,7 +228,7 @@ struct NewCardView: View {
         NavigationStack {
             Form {
                 Picker("卡类型", selection: $type) {
-                    ForEach(["次卡", "期限卡", "储值卡"], id: \.self) { Text($0) }
+                    ForEach(["次卡", "期限卡", "储值卡"], id: \.self) { Text($0).tag($0) }
                 }.pickerStyle(.segmented)
                 TextField("卡名称（如 20次卡/月卡）", text: $name)
                 if type == "次卡" {
@@ -238,7 +239,7 @@ struct NewCardView: View {
                     HStack { Text("储值金额"); Spacer(); TextField("500", text: $balance).keyboardType(.decimalPad).frame(width: 80).multilineTextAlignment(.trailing) }
                 }
                 HStack { Text("收款金额"); Spacer(); TextField("680", text: $price).keyboardType(.decimalPad).frame(width: 80).multilineTextAlignment(.trailing) }
-                Picker("收款方式", selection: $method) { ForEach(payMethods, id: \.self) { Text($0) } }
+                Picker("收款方式", selection: $method) { ForEach(payMethods, id: \.self) { Text($0).tag($0) } }
             }
             .navigationTitle("给\(member.childName)办卡")
             .toolbar {
@@ -287,7 +288,7 @@ struct TopupView: View {
                         HStack { Text("延长（月）"); Spacer(); TextField("1", text: $addMonths).keyboardType(.numberPad).frame(width: 80).multilineTextAlignment(.trailing) }
                     }
                     HStack { Text("收款金额"); Spacer(); TextField("300", text: $price).keyboardType(.decimalPad).frame(width: 80).multilineTextAlignment(.trailing) }
-                    Picker("收款方式", selection: $method) { ForEach(payMethods, id: \.self) { Text($0) } }
+                    Picker("收款方式", selection: $method) { ForEach(payMethods, id: \.self) { Text($0).tag($0) } }
                 }
             }
             .navigationTitle("充值 / 续卡")
