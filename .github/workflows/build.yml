@@ -1,0 +1,24 @@
+name: Build IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -project PlaygroundMember.xcodeproj -scheme PlaygroundMember -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - run: |
+          APP=$(find build -name "PlaygroundMember.app" -type d | head -1)
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -r PlaygroundMember.ipa Payload
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          files: PlaygroundMember.ipa
