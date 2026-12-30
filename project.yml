@@ -8,7 +8,9 @@ targets:
     type: application
     platform: iOS
     sources:
-      - PlaygroundMember
+      - App.swift
+      - Views.swift
+      - Cashier.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.playground.member
